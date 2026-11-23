@@ -1,0 +1,120 @@
+{% extends 'base.html' %}
+
+{% block body %}
+
+<!-- INÍCIO -->
+<div class="container hero" id="inicio">
+    <div class="hero-texto">
+        <h1>Transforme sua marca em uma presença digital.</h1>
+        <p>Desenvolvo sites personalizados para profissionais, empresas e pequenos negócios que querem apresentar seus
+            serviços, fortalecer sua marca e conquistar novos clientes.</p>
+        <a href="#contato" class="btn btn-primary">
+            Solicitar orçamento
+        </a>
+    </div>
+
+
+    <!-- JANELA DE CÓDIGO -->
+    <div class="hero-codigo">
+
+        <div class="codigo-topo">
+            <span class="bolinha vermelha"></span>
+            <span class="bolinha amarela"></span>
+            <span class="bolinha verde"></span>
+        </div>
+
+        <pre><code><span class="codigo-roxo">const</span> <span class="codigo-azul">developer</span> = {
+  <span class="codigo-azul">name</span>: <span class="codigo-verde">'Arthur Franco'</span>,
+  <span class="codigo-azul">role</span>: <span class="codigo-verde">'Web Developer'</span>,
+  <span class="codigo-azul">skills</span>: [
+    <span class="codigo-verde">'HTML', 'CSS',</span>
+    <span class="codigo-verde">'JavaScript', 'Python'</span>
+  ],
+  <span class="codigo-azul">framework</span>: <span class="codigo-verde">'Flask'</span>,
+  <span class="codigo-azul">status</span>: <span class="codigo-verde">'Available for projects'</span>
+};</code></pre>
+
+    </div>
+
+</div>
+
+<!-- SERVIÇOS -->
+<div class="container" id="servicos">
+    <div class="row g-4">
+        <div class="col servico">
+            <h3>Sites Institucionais</h3>
+            <p>Sites profissionais e personalizados para apresentar sua empresa, seus serviços e fortalecer sua presença
+                online.</p>
+        </div>
+
+        <div class="col servico">
+            <h3>Landing Pages</h3>
+            <p>Páginas desenvolvidas para apresentar um produto ou serviço de forma objetiva e transformar visitantes em
+                potenciais clientes.</p>
+        </div>
+        <div class="col servico">
+            <h3>Portfólios Profissionais</h3>
+            <p>Sites personalizados para apresentar seu trabalho, seus projetos e sua experiência de forma
+                profissional.</p>
+        </div>
+    </div>
+
+    <!-- SOBRE MIM -->
+    <section class="container sobre" id="sobre">
+
+    <div class="sobre-imagem">
+        <img src="{{ url_for('static', filename='fotos/arthur.webp') }}"
+             alt="Arthur Franco"
+             loading="lazy">
+    </div>
+        <div class="sobre-texto">
+            <h2>Sobre mim</h2>
+            <p>
+                Sou Arthur Franco, desenvolvedor em formação com foco em desenvolvimento web.
+                Crio sites para profissionais, empresas e pequenos negócios que querem apresentar
+                seus serviços e fortalecer sua presença na internet.
+            </p>
+            <p>
+                Estou sempre buscando evoluir meus conhecimentos e desenvolver soluções simples,
+                modernas e funcionais para cada projeto.
+            </p>
+        </div>
+    </section>
+
+    <section id="contato">
+        <div class="container">
+            <h2>Solicite um orçamento</h2>
+            <p>Conte um pouco sobre o que você precisa e entrarei em contato.</p>
+            <form method="POST" action="" class="form-orcamento">
+                {{ form.csrf_token }}
+
+                <div class="mb-3">
+                    {{ form.nome.label(class="form-label") }}
+                    {{ form.nome(class="form-control") }}
+                </div>
+
+                <div class="mb-3">
+                    {{ form.telefone.label(class="form-label") }}
+                    {{ form.telefone(class="form-control") }}
+                </div>
+
+                <div class="mb-3">
+                    {{ form.email.label(class="form-label") }}
+                    {{ form.email (class="form-control") }}
+                </div>
+
+                <div class="mb-3">
+                    {{ form.demanda.label(class="form-label") }}
+                    {{ form.demanda (class="form-control") }}
+                </div>
+
+                <div>
+                    {{ form.botao_submit(class="btn btn-primary") }}
+                </div>
+            </form>
+
+
+    </section>
+
+
+    {% endblock %}

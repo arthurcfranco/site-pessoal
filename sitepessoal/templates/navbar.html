@@ -1,0 +1,47 @@
+
+<nav class="navbar navbar-expand-lg navbar-site fixed-top">
+    <div class="container">
+
+        <!-- LOGO / VOLTAR AO INÍCIO -->
+        <a class="navbar-brand" href="{{ url_for('home') }}#inicio">
+            <span class="logo-icon">&lt;/&gt;</span>
+            Arthur Franco
+        </a>
+
+        <!-- MENU MOBILE -->
+        <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarMenu"
+                aria-controls="navbarMenu"
+                aria-expanded="false"
+                aria-label="Abrir menu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- LINKS -->
+        <div class="collapse navbar-collapse" id="navbarMenu">
+
+            <ul class="navbar-nav mx-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ url_for('home') }}#servicos">
+                        Serviços
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ url_for('home') }}#sobre">
+                        Sobre
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ url_for('home') }}#contato">
+                        Contato
+                    </a>
+                </li>
+
+            </ul>
+
+        </div>
+    </div>
+</nav>

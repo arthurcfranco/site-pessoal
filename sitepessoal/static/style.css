@@ -1,0 +1,269 @@
+:root {
+    --cor-principal: #2563EB;
+    --cor-destaque: #7C3AED;
+    --cor-fundo: #F8FAFC;
+    --cor-superficie: #FFFFFF;
+    --cor-texto: #0F172A;
+    --cor-texto-secundario: #64748B;
+}
+
+body {
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+    padding-top: 70px;
+}
+
+.btn-primary {
+    background-color: var(--cor-principal);
+    border-color: var(--cor-principal);
+    margin-bottom: 40px;
+}
+.btn-primary:hover {
+    background-color: var(--cor-destaque);
+    border-color: var(--cor-destaque);
+}
+
+.hero h1 {
+    font-size: 3rem;
+    font-weight: 700;
+    line-height: 1.15;
+    max-width: 850px;
+}
+
+.hero p {
+    color: var(--cor-texto-secundario);
+    font-size: 1.1rem;
+    max-width: 900px;
+    margin-top: 20px;
+    margin-bottom: 30px;
+}
+
+.servico {
+    background-color: var(--cor-superficie);
+    padding: 30px;
+    border-radius: 12px;
+    border: 1px solid #E2E8F0;
+}
+.servico h3 {
+    color: var(--cor-principal);
+}
+
+/* NAVBAR */
+.navbar-site {
+    background: rgba(255, 255, 255, 0.96);
+    border-bottom: 1px solid #e2e8f0;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+    padding: 14px 0;
+    backdrop-filter: blur(12px);
+}
+
+/* LOGO */
+.navbar-site .navbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 20px;
+    font-weight: 700;
+    color: #0b1736;
+}
+
+.logo-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    background: #2563eb;
+    color: white;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+/* LINKS */
+.navbar-site .nav-link {
+    color: #334155;
+    font-weight: 500;
+    margin: 0 12px;
+    transition: color 0.2s ease;
+}
+
+.navbar-site .nav-link:hover,
+.navbar-site .nav-link:focus {
+    color: #2563eb;
+}
+
+/* DISPONIBILIDADE */
+.navbar-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #475569;
+    font-size: 13px;
+}
+
+/* RESPONSIVIDADE */
+@media (max-width: 991px) {
+    .navbar-site .navbar-nav {
+        padding: 15px 0;
+    }
+
+    .navbar-site .nav-link {
+        margin: 5px 0;
+    }
+
+    .navbar-status {
+        padding-bottom: 10px;
+    }
+}
+
+
+#sobre {
+    padding-top: 80px;
+    padding-bottom: 80px;
+}
+
+.form-orcamento {
+    max-width: 600px;
+}
+
+footer {
+    background-color: var(--cor-texto);
+    color: white;
+    padding: 30px;
+    margin-top: 40px;
+}
+
+footer p {
+    margin: 0;
+}
+
+#contato {
+    padding-bottom: 40px;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+}
+
+
+/* HERO */
+.hero {
+    display: grid;
+    grid-template-columns: 1.3fr 0.7fr;
+    align-items: center;
+    gap: 40px;
+    margin-bottom: 60px;
+}
+
+/* JANELA DE CÓDIGO */
+.hero-codigo {
+    background: #171b26;
+    border: 1px solid #303746;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12);
+    min-width: 0;
+    width: 100%;
+    max-width: 420px;
+    justify-self: center;
+}
+
+
+.codigo-topo {
+    display: flex;
+    gap: 8px;
+    padding: 14px;
+    border-bottom: 1px solid #303746;
+}
+
+.bolinha {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+}
+
+.vermelha { background: #ff5f57; }
+.amarela { background: #febc2e; }
+.verde { background: #28c840; }
+
+
+.hero-codigo pre {
+    margin: 0;
+    padding: 15px;
+    font-size: 11px;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    overflow-x: hidden;
+}
+
+
+.hero-codigo code {
+    font-family: Consolas, monospace;
+    color: inherit;
+}
+
+.codigo-roxo { color: #c792ea; }
+.codigo-azul { color: #82aaff; }
+.codigo-verde { color: #c3e88d; }
+
+/* RESPONSIVIDADE */
+@media (max-width: 768px) {
+    .hero {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .hero-codigo pre {
+        font-size: 11px;
+        padding: 14px;
+    }
+}
+
+
+/* SOBRE MIM */
+.sobre {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    align-items: center;
+    gap: 50px;
+    margin-top: 60px;
+    margin-bottom: 60px;
+}
+
+.sobre-imagem img {
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+    object-position: center 30%;
+    border-radius: 12px;
+    display: block;
+}
+
+.sobre-texto h2 {
+    margin-bottom: 20px;
+}
+
+.sobre-texto p {
+    line-height: 1.7;
+}
+
+/* RESPONSIVIDADE */
+@media (max-width: 768px) {
+    .sobre {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .sobre-imagem {
+        width: 100%;
+        max-width: 280px;
+        margin: 0 auto;
+    }
+}
+
+html {
+    scroll-behavior: smooth;
+}
