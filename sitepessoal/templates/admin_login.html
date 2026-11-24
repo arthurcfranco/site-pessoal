@@ -1,0 +1,5 @@
+{% extends 'admin_base.html' %}{% block conteudo %}
+<section class="login card"><small>ÁREA RESTRITA</small><h1>Painel administrativo</h1><p>Entre para gerenciar suas solicitações.</p>
+{% for mensagem in get_flashed_messages() %}<p class="erro">{{ mensagem }}</p>{% endfor %}
+<form method="post">{{ form.hidden_tag() }}{{ form.usuario.label }}{{ form.usuario(autocomplete='username') }}{{ form.senha.label }}{{ form.senha(autocomplete='current-password') }}{% for campo in form %}{% for erro in campo.errors %}<p class="erro">{{ erro }}</p>{% endfor %}{% endfor %}<button>Entrar</button></form><a href="{{ url_for('home') }}">Voltar ao site</a></section>
+{% endblock %}
