@@ -1,11 +1,15 @@
 {% extends 'base.html' %}
 
+{% block title %}Criação de Sites em Campo Grande MS | Arthur Franco{% endblock %}
+
+{% block description %}Criação de sites profissionais, landing pages e portfólios em Campo Grande MS. Desenvolvimento web personalizado para empresas e profissionais. Solicite um orçamento.{% endblock %}
+
 {% block body %}
 
 <!-- INÍCIO -->
 <div class="container hero" id="inicio">
     <div class="hero-texto">
-        <h1>Transforme sua marca em uma presença digital.</h1>
+        <h1>Criação de sites profissionais para transformar sua presença digital.</h1>
         <p>Desenvolvo sites personalizados para profissionais, empresas e pequenos negócios que querem apresentar seus
             serviços, fortalecer sua marca e conquistar novos clientes.</p>
         <a href="#contato" class="btn btn-primary">
@@ -39,7 +43,9 @@
 </div>
 
 <!-- SERVIÇOS -->
-<div class="container" id="servicos">
+<section class="container" id="servicos">
+    <h2>Serviços de desenvolvimento web</h2>
+
     <div class="row g-4">
         <div class="col servico">
             <h3>Sites Institucionais</h3>
@@ -59,29 +65,31 @@
         </div>
     </div>
 
-    <!-- SOBRE MIM -->
-    <section class="container sobre" id="sobre">
+</section>
+
+<!-- SOBRE MIM -->
+<section class="container sobre" id="sobre">
 
     <div class="sobre-imagem">
         <img src="{{ url_for('static', filename='fotos/arthur.webp') }}"
-             alt="Arthur Franco"
+             alt="Arthur Franco, desenvolvedor web"
              loading="lazy">
     </div>
-        <div class="sobre-texto">
-            <h2>Sobre mim</h2>
-            <p>
-                Sou Arthur Franco, desenvolvedor em formação com foco em desenvolvimento web.
-                Crio sites para profissionais, empresas e pequenos negócios que querem apresentar
-                seus serviços e fortalecer sua presença na internet.
-            </p>
-            <p>
-                Estou sempre buscando evoluir meus conhecimentos e desenvolver soluções simples,
-                modernas e funcionais para cada projeto.
-            </p>
-        </div>
-    </section>
+    <div class="sobre-texto">
+        <h2>Sobre mim</h2>
+        <p>
+            Sou Arthur Franco, desenvolvedor em formação com foco em desenvolvimento web.
+            Crio sites para profissionais, empresas e pequenos negócios que querem apresentar
+            seus serviços e fortalecer sua presença na internet.
+        </p>
+        <p>
+            Estou sempre buscando evoluir meus conhecimentos e desenvolver soluções simples,
+            modernas e funcionais para cada projeto.
+        </p>
+    </div>
+</section>
 
-    <section id="contato">
+<section id="contato">
     <div class="container orcamento-container">
 
         <!-- FORMULÁRIO -->
@@ -90,39 +98,75 @@
             <h2>Solicite um orçamento</h2>
             <p>Conte um pouco sobre o que você precisa e entrarei em contato.</p>
 
-            <form method="POST" action="" class="form-orcamento">
+            {% with mensagens = get_flashed_messages(with_categories=True) %}
+            {% for categoria, mensagem in mensagens %}
+            <div class="alert alert-{{ categoria }}" role="alert">
+                {{ mensagem }}
+            </div>
+            {% endfor %}
+            {% endwith %}
+
+            <form method="POST" action="" class="form-orcamento" novalidate>
                 {{ form.csrf_token }}
 
                 <div class="mb-3">
                     {{ form.nome.label(class="form-label") }}
-                    {{ form.nome(class="form-control") }}
+                    {{ form.nome(class="form-control is-invalid" if form.nome.errors else "form-control") }}
+
+                    {% for erro in form.nome.errors %}
+                    <div class="invalid-feedback">{{ erro }}</div>
+                    {% endfor %}
                 </div>
 
                 <div class="mb-3">
                     {{ form.telefone.label(class="form-label") }}
-                    {{ form.telefone(class="form-control") }}
+
+                    {% if form.telefone.errors %}
+                    {{ form.telefone(class="form-control is-invalid", type="tel", placeholder="(67) 99999-9999") }}
+
+                    <div class="invalid-feedback">
+                        {% for erro in form.telefone.errors %}
+                        {{ erro }}
+                        {% endfor %}
+                    </div>
+                    {% else %}
+                    {{ form.telefone(class="form-control", type="tel", placeholder="(67) 99999-9999") }}
+                    {% endif %}
                 </div>
 
                 <div class="mb-3">
                     {{ form.email.label(class="form-label") }}
-                    {{ form.email(class="form-control") }}
+                    {{ form.email(class="form-control is-invalid" if form.email.errors else "form-control") }}
+
+                    {% for erro in form.email.errors %}
+                    <div class="invalid-feedback">{{ erro }}</div>
+                    {% endfor %}
                 </div>
 
                 <div class="mb-3">
                     {{ form.demanda.label(class="form-label") }}
-                    {{ form.demanda(class="form-control") }}
+                    {{ form.demanda(class="form-control is-invalid" if form.demanda.errors else "form-control") }}
+
+                    {% for erro in form.demanda.errors %}
+                    <div class="invalid-feedback">{{ erro }}</div>
+                    {% endfor %}
                 </div>
+
+                <p class="small">
+                    Seus dados serão utilizados para atender à sua solicitação.
+                    Saiba mais em nossa
+                    <a href="{{ url_for('privacidade') }}" target="_blank" rel="noopener noreferrer">
+                        Política de Privacidade.
+                    </a>
+                </p>
 
                 <div>
                     {{ form.botao_submit(class="btn btn-primary") }}
                 </div>
-
             </form>
         </div>
-
-
     </div>
 </section>
 
 
-    {% endblock %}
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block body %}
+
+<section class="container text-center py-5 mt-5">
+
+    <h1 class="display-1 fw-bold">429</h1>
+
+    <h2>Muitas solicitações</h2>
+
+    <p>Você realizou muitas tentativas em um curto período de tempo.</p>
+
+    <p>Aguarde alguns instantes antes de tentar novamente.</p>
+
+    <a href="{{ url_for('home', retorno=1) }}#contato" class="btn btn-primary">
+        Voltar ao site
+    </a>
+
+</section>
+
+{% endblock %}

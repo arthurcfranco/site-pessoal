@@ -270,10 +270,13 @@ html {
 #contato .orcamento-container {
     display: block;
     width: 100%;
-    max-width: 700px;
-    margin: 0 auto 0 0;
-    padding: 20px 20px;
+    margin: 0 auto;
+    padding: 20px 12px;
     box-sizing: border-box;
+}
+
+#contato .formulario-conteudo {
+    max-width: 660px;
 }
 
 .form-orcamento {
@@ -304,5 +307,46 @@ html {
 
     #contato {
         padding-top: 15px;
+    }
+}
+
+/* Aviso de privacidade */
+#contato .formulario-conteudo .small {
+    font-size: 13px;
+    color: var(--cor-texto-secundario);
+    line-height: 1.6;
+}
+
+/* Política de privacidade no footer */
+.footer-site a {
+    color: #cbd5e1;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.footer-site a:hover {
+    color: #ffffff;
+    text-decoration: underline;
+}
+
+/* Ajustes da home para mobile */
+@media (max-width: 768px) {
+    .hero h1 {
+        font-size: 2rem;
+        padding-top: 20px;
+        line-height: 1.2;
+    }
+
+    .hero p {
+        font-size: 1rem;
+    }
+
+    .hero {
+        gap: 20px;
+        margin-bottom: 40px;
+    }
+
+    .hero .btn-primary {
+        margin-bottom: 10px;
     }
 }

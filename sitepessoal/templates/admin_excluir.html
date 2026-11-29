@@ -1,0 +1,24 @@
+{% extends 'admin_base.html' %}
+
+{% block conteudo %}
+
+<section class="card">
+    <h1>Excluir solicitação</h1>
+
+    <p>Deseja realmente excluir a solicitação de <strong>{{ pedido.nome }}</strong>?</p>
+
+    <p>Esta ação não poderá ser desfeita.</p>
+
+    <div class="acoes">
+        <form method="post" action="{{ url_for('admin_excluir', pedido_id=pedido.id) }}">
+            {{ form.hidden_tag() }}
+            <button class="perigo">Confirmar exclusão</button>
+        </form>
+
+        <a class="botao secundario" href="{{ url_for('admin_painel') }}">
+            Cancelar
+        </a>
+    </div>
+</section>
+
+{% endblock %}
