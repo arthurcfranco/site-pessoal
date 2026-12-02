@@ -28,3 +28,12 @@ def erro_429(error):
 @app.route('/privacidade')
 def privacidade():
     return render_template('privacidade.html')
+
+@app.route('/robots.txt')
+def robots():
+    return app.send_static_file('robots.txt')
+
+
+@app.route('/sitemap.xml')
+def sitemap():
+    return app.send_static_file('sitemap.xml')
