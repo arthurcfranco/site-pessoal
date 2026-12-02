@@ -18,6 +18,7 @@ body {
     border-color: var(--cor-principal);
     margin-bottom: 40px;
 }
+
 .btn-primary:hover {
     background-color: var(--cor-destaque);
     border-color: var(--cor-destaque);
@@ -45,6 +46,7 @@ body {
     border-radius: 12px;
     border: 1px solid #E2E8F0;
 }
+
 .servico h3 {
     color: var(--cor-principal);
 }
@@ -177,9 +179,17 @@ html {
     border-radius: 50%;
 }
 
-.vermelha { background: #ff5f57; }
-.amarela { background: #febc2e; }
-.verde { background: #28c840; }
+.vermelha {
+    background: #ff5f57;
+}
+
+.amarela {
+    background: #febc2e;
+}
+
+.verde {
+    background: #28c840;
+}
 
 
 .hero-codigo pre {
@@ -198,9 +208,17 @@ html {
     color: inherit;
 }
 
-.codigo-roxo { color: #c792ea; }
-.codigo-azul { color: #82aaff; }
-.codigo-verde { color: #c3e88d; }
+.codigo-roxo {
+    color: #c792ea;
+}
+
+.codigo-azul {
+    color: #82aaff;
+}
+
+.codigo-verde {
+    color: #c3e88d;
+}
 
 /* RESPONSIVIDADE */
 @media (max-width: 768px) {
@@ -213,11 +231,11 @@ html {
         font-size: 11px;
         padding: 14px;
     }
+
     .orcamento-container {
-    left: 0;
+        left: 0;
     }
 }
-
 
 
 /* SOBRE MIM */
@@ -348,5 +366,318 @@ html {
 
     .hero .btn-primary {
         margin-bottom: 10px;
+    }
+}
+
+/* Versão 2.0 — refinamento visual */
+:root {
+    --cor-texto-secundario: #526176;
+}
+
+.section-site {
+    padding-top: 64px;
+    padding-bottom: 64px;
+}
+
+.section-kicker {
+    display: block;
+    color: #1d4ed8;
+    font-size: .78rem;
+    font-weight: 700;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+.section-site h2, .sobre h2, .contato-intro h2 {
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    font-weight: 750;
+    letter-spacing: -.035em;
+}
+
+.section-intro {
+    color: var(--cor-texto-secundario);
+    margin-bottom: 30px;
+}
+
+.hero {
+    padding-top: 68px;
+    padding-bottom: 60px;
+    margin-bottom: 0;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
+}
+
+.hero h1 {
+    padding-top: 0;
+    font-size: clamp(2.25rem, 4.4vw, 3.6rem);
+    letter-spacing: -.045em;
+}
+
+.hero .btn {
+    margin: 0 8px 10px 0;
+}
+
+.btn-primary, .btn-outline-primary {
+    border-radius: 9px;
+    padding: 12px 20px;
+    font-weight: 600;
+}
+
+.hero-codigo {
+    max-width: 490px;
+    box-shadow: 0 24px 65px #2563eb22;
+}
+
+.hero-codigo pre {
+    padding: 24px;
+    font-size: clamp(11px, 1.1vw, 14px);
+    line-height: 1.8;
+}
+
+.service-grid, .benefit-grid, .process-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.service-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.servico {
+    padding: 28px;
+    border-radius: 16px;
+    box-shadow: 0 6px 24px #0f172a06;
+}
+
+.site-icon {
+    font-size: 32px;
+    color: var(--cor-principal);
+    display: inline-block;
+    margin-bottom: 16px;
+}
+
+.servico h3, .benefit-grid h3, .process-grid h3 {
+    font-size: 1.12rem;
+    font-weight: 700;
+    color: var(--cor-texto);
+}
+
+.servico p, .benefit-grid p, .process-grid p, .sobre p {
+    color: var(--cor-texto-secundario);
+    line-height: 1.7;
+    margin-bottom: 0;
+}
+
+.benefit-band {
+    background: #eef2ff;
+}
+
+.benefit-grid {
+    margin-top: 30px;
+}
+
+.benefit-grid article {
+    padding: 12px 0;
+}
+
+.sobre {
+    margin-top: 0;
+    padding-bottom: 48px !important;
+}
+
+.sobre p + p {
+    margin-top: 16px;
+}
+
+.sobre-imagem img {
+    border-radius: 20px;
+}
+
+.process-grid {
+    list-style: none;
+    padding: 0;
+    margin: 30px 0 0;
+}
+
+.process-grid li {
+    border-top: 2px solid #c7d2fe;
+    padding-top: 20px;
+}
+
+.process-grid strong {
+    display: block;
+    color: #1d4ed8;
+    font-size: 1.4rem;
+    margin-bottom: 12px;
+}
+
+#contato {
+    background: #eef2ff;
+    padding: 64px 0;
+}
+
+#contato .orcamento-container {
+    display: grid;
+    grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+    gap: 48px;
+    align-items: start;
+}
+
+.contato-intro {
+    padding-top: 20px;
+}
+
+.contato-intro p {
+    color: var(--cor-texto-secundario);
+    line-height: 1.7;
+}
+
+#contato .formulario-conteudo {
+    max-width: none;
+    background: white;
+    padding: clamp(20px, 4vw, 36px);
+    border: 1px solid #e2e8f0;
+    border-radius: 18px;
+}
+
+.form-orcamento .form-control {
+    min-height: 46px;
+    border-color: #cbd5e1;
+    border-radius: 8px;
+}
+
+.form-orcamento textarea {
+    min-height: 120px;
+}
+
+.faq-site {
+    max-width: 900px;
+}
+
+.faq-list {
+    display: grid;
+    gap: 12px;
+}
+
+.faq-list details {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 18px 22px;
+}
+
+.faq-list summary {
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.faq-list details[open] summary {
+    color: #1d4ed8;
+}
+
+.faq-list p {
+    color: var(--cor-texto-secundario);
+    margin: 14px 0 0;
+    line-height: 1.7;
+}
+
+.footer-site {
+    margin-top: 0;
+    padding: 38px 0 80px;
+}
+
+.footer-grid {
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+.footer-grid p {
+    color: #cbd5e1;
+    font-size: .88rem;
+    margin-top: 8px;
+}
+
+.whatsapp-float {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 1020;
+    width: 56px;
+    height: 56px;
+    display: grid;
+    place-items: center;
+    background: #087c43;
+    color: white;
+    border-radius: 50%;
+    box-shadow: 0 8px 24px #0f172a33;
+}
+
+.whatsapp-float:hover {
+    background: #066438;
+    color: white;
+}
+
+:focus-visible {
+    outline: 3px solid #7c3aed;
+    outline-offset: 4px;
+}
+
+@media (max-width: 991px) {
+    .benefit-grid, .process-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .hero {
+        grid-template-columns: 1fr;
+        padding-top: 38px;
+        padding-bottom: 30px;
+        gap: 24px;
+    }
+
+    .hero h1 {
+        font-size: 2.15rem;
+        padding-top: 0;
+    }
+
+    .section-site {
+        padding-top: 42px;
+        padding-bottom: 42px;
+    }
+
+    .service-grid, #contato .orcamento-container {
+        grid-template-columns: 1fr;
+    }
+
+    #contato {
+        padding: 36px 0;
+    }
+
+    #contato .orcamento-container {
+        gap: 24px;
+    }
+
+    #sobre {
+        padding-top: 42px;
+    }
+
+    .hero-codigo pre {
+        padding: 16px;
+    }
+}
+
+@media (max-width: 400px) {
+    .benefit-grid, .process-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
     }
 }

@@ -2,19 +2,21 @@
 
 {% block title %}Criação de Sites em Campo Grande MS | Arthur Franco{% endblock %}
 
-{% block description %}Criação de sites profissionais, landing pages e portfólios em Campo Grande MS. Desenvolvimento web personalizado para empresas e profissionais. Solicite um orçamento.{% endblock %}
+{% block description %}Criação de sites profissionais, landing pages e sistemas web em Campo Grande MS. Desenvolvimento web personalizado para empresas e profissionais. Solicite um orçamento.{% endblock %}
 
 {% block body %}
 
 <!-- INÍCIO -->
 <div class="container hero" id="inicio">
     <div class="hero-texto">
+        <span class="section-kicker">Desenvolvimento web · Campo Grande, MS</span>
         <h1>Criação de sites profissionais para transformar sua presença digital.</h1>
-        <p>Desenvolvo sites personalizados para profissionais, empresas e pequenos negócios que querem apresentar seus
-            serviços, fortalecer sua marca e conquistar novos clientes.</p>
+        <p>Desenvolvo sites e sistemas personalizados para profissionais e empresas que querem fortalecer sua marca,
+            facilitar o atendimento e conquistar novas oportunidades.</p>
         <a href="#contato" class="btn btn-primary">
             Solicitar orçamento
         </a>
+        <a href="#servicos" class="btn btn-outline-primary">Conhecer serviços</a>
     </div>
 
 
@@ -34,7 +36,6 @@
     <span class="codigo-verde">'HTML', 'CSS',</span>
     <span class="codigo-verde">'JavaScript', 'Python'</span>
   ],
-  <span class="codigo-azul">framework</span>: <span class="codigo-verde">'Flask'</span>,
   <span class="codigo-azul">status</span>: <span class="codigo-verde">'Available for projects'</span>
 };</code></pre>
 
@@ -42,29 +43,73 @@
 
 </div>
 
-<!-- SERVIÇOS -->
-<section class="container" id="servicos">
+<section class="container section-site" id="servicos">
+    <span class="section-kicker">Soluções</span>
     <h2>Serviços de desenvolvimento web</h2>
+    <p class="section-intro">Soluções pensadas para as necessidades do seu negócio.</p>
 
-    <div class="row g-4">
-        <div class="col servico">
-            <h3>Sites Institucionais</h3>
-            <p>Sites profissionais e personalizados para apresentar sua empresa, seus serviços e fortalecer sua presença
-                online.</p>
-        </div>
+    <div class="service-grid">
+        <article class="servico">
+            <i class="bi bi-globe site-icon"></i>
+            <h3>Sites institucionais</h3>
+            <p>Apresente sua empresa, seus serviços e seus diferenciais com uma presença digital profissional.</p>
+        </article>
 
-        <div class="col servico">
-            <h3>Landing Pages</h3>
-            <p>Páginas desenvolvidas para apresentar um produto ou serviço de forma objetiva e transformar visitantes em
-                potenciais clientes.</p>
-        </div>
-        <div class="col servico">
-            <h3>Portfólios Profissionais</h3>
-            <p>Sites personalizados para apresentar seu trabalho, seus projetos e sua experiência de forma
-                profissional.</p>
+        <article class="servico">
+            <i class="bi bi-bullseye site-icon"></i>
+            <h3>Landing pages</h3>
+            <p>Divulgue produtos e serviços com páginas focadas em gerar contatos e oportunidades.</p>
+        </article>
+
+        <article class="servico">
+            <i class="bi bi-code-slash site-icon"></i>
+            <h3>Sistemas web personalizados</h3>
+            <p>Organize informações e processos com soluções sob medida, como cadastros e painéis administrativos.</p>
+        </article>
+
+        <article class="servico">
+            <i class="bi bi-server site-icon"></i>
+            <h3>Hospedagem e manutenção</h3>
+            <p>Planos de hospedagem, backups, manutenção e suporte técnico para seu site.</p>
+        </article>
+
+    </div>
+</section>
+<!-- DIFERENCIAIS -->
+<section class="benefit-band" id="diferenciais">
+    <div class="container section-site">
+
+        <span class="section-kicker">Qualidade em cada etapa</span>
+        <h2>O que seu projeto recebe</h2>
+
+        <div class="benefit-grid">
+
+            <article>
+                <i class="bi bi-shield-check site-icon" aria-hidden="true"></i>
+                <h3>Segurança</h3>
+                <p>Boas práticas de proteção adequadas ao projeto.</p>
+            </article>
+
+            <article>
+                <i class="bi bi-phone site-icon" aria-hidden="true"></i>
+                <h3>Responsividade</h3>
+                <p>Experiência adaptada a diferentes telas.</p>
+            </article>
+
+            <article>
+                <i class="bi bi-lightning-charge site-icon" aria-hidden="true"></i>
+                <h3>Desempenho e SEO</h3>
+                <p>Otimização técnica para velocidade e mecanismos de busca.</p>
+            </article>
+
+            <article>
+                <i class="bi bi-chat-dots site-icon" aria-hidden="true"></i>
+                <h3>Atendimento próximo</h3>
+                <p>Comunicação direta e suporte após a entrega.</p>
+            </article>
+
         </div>
     </div>
-
 </section>
 
 <!-- SOBRE MIM -->
@@ -78,20 +123,65 @@
     <div class="sobre-texto">
         <h2>Sobre mim</h2>
         <p>
-            Sou Arthur Franco, desenvolvedor em formação com foco em desenvolvimento web.
+            Sou Arthur Franco, graduando em Ciência da Computação e desenvolvedor web.
             Crio sites para profissionais, empresas e pequenos negócios que querem apresentar
             seus serviços e fortalecer sua presença na internet.
         </p>
         <p>
-            Estou sempre buscando evoluir meus conhecimentos e desenvolver soluções simples,
-            modernas e funcionais para cada projeto.
+            Meu objetivo é desenvolver soluções modernas e funcionais, com atenção à segurança, ao desempenho e
+            às
+            necessidades de cada cliente.
         </p>
+    </div>
+</section>
+
+<!-- COMO FUNCIONA -->
+<section id="processo">
+    <div class="container section-site">
+
+        <span class="section-kicker">Do início à entrega</span>
+        <h2>Como funciona</h2>
+
+        <ol class="process-grid">
+
+            <li>
+                <strong>01</strong>
+                <h3>Entendimento</h3>
+                <p>Conversamos sobre suas necessidades.</p>
+            </li>
+
+            <li>
+                <strong>02</strong>
+                <h3>Proposta</h3>
+                <p>Definimos escopo, investimento e prazo.</p>
+            </li>
+
+            <li>
+                <strong>03</strong>
+                <h3>Desenvolvimento</h3>
+                <p>Criação, testes e ajustes dentro do escopo.</p>
+            </li>
+
+            <li>
+                <strong>04</strong>
+                <h3>Entrega</h3>
+                <p>Aprovação, publicação e orientações.</p>
+            </li>
+
+        </ol>
     </div>
 </section>
 
 <section id="contato">
     <div class="container orcamento-container">
 
+        <div class="contato-intro"><span class="section-kicker">Vamos conversar</span>
+            <h2>Seu próximo projeto começa aqui.</h2>
+            <p>Conte sobre seu negócio e o que deseja desenvolver. A proposta será personalizada de acordo com
+                suas
+                necessidades.</p><a href="#faq" class="contato-faq">Tem dúvidas? Consulte as perguntas
+                frequentes.</a>
+        </div>
         <!-- FORMULÁRIO -->
         <div class="formulario-conteudo">
 
@@ -122,7 +212,8 @@
                     {{ form.telefone.label(class="form-label") }}
 
                     {% if form.telefone.errors %}
-                    {{ form.telefone(class="form-control is-invalid", type="tel", placeholder="(67) 99999-9999") }}
+                    {{ form.telefone(class="form-control is-invalid", type="tel", placeholder="(67) 99999-9999")
+                    }}
 
                     <div class="invalid-feedback">
                         {% for erro in form.telefone.errors %}
@@ -145,7 +236,8 @@
 
                 <div class="mb-3">
                     {{ form.demanda.label(class="form-label") }}
-                    {{ form.demanda(class="form-control is-invalid" if form.demanda.errors else "form-control") }}
+                    {{ form.demanda(class="form-control is-invalid" if form.demanda.errors else "form-control")
+                    }}
 
                     {% for erro in form.demanda.errors %}
                     <div class="invalid-feedback">{{ erro }}</div>
@@ -168,5 +260,62 @@
     </div>
 </section>
 
+<section class="container section-site faq-site" id="faq">
+
+    <span class="section-kicker">Dúvidas comuns</span>
+    <h2>Perguntas frequentes</h2>
+    <p class="section-intro">Saiba mais antes de iniciar seu projeto.</p>
+
+    <div class="faq-list">
+
+        <details>
+            <summary>Quanto custa desenvolver um site?</summary>
+            <p>O valor depende do escopo e da complexidade do projeto.
+                Cada orçamento é elaborado individualmente.</p>
+        </details>
+
+        <details>
+            <summary>Qual é o prazo de entrega?</summary>
+            <p>O prazo é definido na proposta, considerando as
+                funcionalidades e os materiais necessários.</p>
+        </details>
+
+        <details>
+            <summary>Meu site funcionará no celular?</summary>
+            <p>Sim. O layout é desenvolvido para computadores,
+                tablets e smartphones.</p>
+        </details>
+
+        <details>
+            <summary>Meu site aparecerá no Google?</summary>
+            <p>O site será preparado para indexação nos mecanismos
+                de busca, utilizando boas práticas de SEO.
+                Não há garantia de posicionamento nos resultados.</p>
+        </details>
+
+        <details>
+            <summary>Como funciona o pagamento?</summary>
+            <p>50% na contratação e 50% após a aprovação do projeto,
+                antes da publicação definitiva.</p>
+        </details>
+
+        <details>
+            <summary>O site será meu após a entrega?</summary>
+            <p>Sim. Após a conclusão e quitação do projeto, o site
+                será de sua propriedade, com liberdade para
+                transferi-lo para outra hospedagem, caso deseje.</p>
+        </details>
+
+        <details>
+            <summary>Você oferece hospedagem e manutenção?</summary>
+            <p>Sim. Ofereço planos mensais de hospedagem e manutenção
+                que incluem gerenciamento do servidor, certificado SSL,
+                backups, atualizações de segurança e suporte técnico,
+                conforme o plano contratado.</p>
+        </details>
+
+    </div>
+
+</section>
 
 {% endblock %}

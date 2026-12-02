@@ -4,10 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{% block title %}Arthur Franco | Desenvolvimento Web{% endblock %}</title>
-    <meta name="description" content="{% block description %}Desenvolvimento de sites profissionais e personalizados para empresas, profissionais e pequenos negócios.{% endblock %}">
+    <meta name="description"
+          content="{% block description %}Desenvolvimento de sites profissionais e personalizados para empresas, profissionais e pequenos negócios.{% endblock %}">
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
-    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='bootstrap-icons/bootstrap-icons.min.css') }}">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 
     {% block head %}
     {% endblock %}
@@ -22,11 +27,31 @@
 </main>
 
 <footer class="footer-site">
-    <p>© 2026 Arthur Franco. Todos os direitos reservados.</p>
-    <a href="{{ url_for('privacidade') }}">Política de Privacidade</a>
+    <div class="container footer-grid">
+        <div><strong>Arthur Franco | Desenvolvimento Web</strong>
+            <p>Campo Grande, MS · Atendimento online</p></div>
+        <div><p>© 2026 Arthur Franco. Todos os direitos reservados.</p><a href="{{ url_for('privacidade') }}">Política
+            de Privacidade</a></div>
+    </div>
 </footer>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+{# Informe o número com 55 + DDD + telefone, somente dígitos. #}
+{% set whatsapp_numero = '' %}
+{% if whatsapp_numero %}
+<a class="whatsapp-float"
+   href="https://wa.me/{{ whatsapp_numero }}?text=Ol%C3%A1%21%20Gostaria%20de%20saber%20mais%20sobre%20o%20desenvolvimento%20de%20um%20site."
+   target="_blank" rel="noopener noreferrer" aria-label="Conversar pelo WhatsApp (abre em nova aba)">
+    <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" fill="currentColor">
+        <path d="M16 3a12.5 12.5 0 0 0-10.8 18.8L3.5 28l6.5-1.7A12.5 12.5 0 1 0 16 3Z" fill="none" stroke="currentColor"
+              stroke-width="2"/>
+        <path d="M11 9c-2 0-3 2-2 5 2 5 6 8 10 8 3 0 4-3 3-4l-4-2-2 2c-2-1-4-3-4-5l1-1-2-3Z"/>
+    </svg>
+</a>
+{% endif %}
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
 
 </body>
 </html>
