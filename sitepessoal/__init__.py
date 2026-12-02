@@ -4,18 +4,11 @@ import os
 from dotenv import load_dotenv
 from flask_limiter import Limiter
 from flask_limiter.util import get_remote_address
-from werkzeug.middleware.proxy_fix import ProxyFix
 
 load_dotenv()
 
 app = Flask(__name__)
 
-if os.getenv('PRODUCTION') == '1':
-    app.wsgi_app = ProxyFix(
-        app.wsgi_app,
-        x_for=1,
-        x_proto=1
-    )
 
 app.config['SECRET_KEY'] = os.environ['SECRET_KEY']
 app.config['SQLALCHEMY_DATABASE_URI'] = os.getenv(
@@ -52,6 +45,8 @@ def seguranca(response):
         "base-uri 'self'; "
         "form-action 'self';"
     )
+    if os.getenv('PRODUCTION') == '1':
+        response.headers['Strict-Transport-Security'] = 'max-age=31536000'
     return response
 
 from sitepessoal import routes
