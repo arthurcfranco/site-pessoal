@@ -36,15 +36,17 @@ def seguranca(response):
     response.headers['Permissions-Policy'] = 'camera=(), microphone=(), geolocation=()'
     response.headers['Content-Security-Policy'] = (
         "default-src 'self'; "
-        "script-src 'self' https://cdn.jsdelivr.net; "
+        "script-src 'self' https://cdn.jsdelivr.net https://www.googletagmanager.com; "
         "style-src 'self' https://cdn.jsdelivr.net; "
-        "img-src 'self' data:; "
+        "img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; "
+        "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; "
         "font-src 'self'; "
         "object-src 'none'; "
         "frame-ancestors 'none'; "
         "base-uri 'self'; "
         "form-action 'self';"
     )
+
     if os.getenv('PRODUCTION') == '1':
         response.headers['Strict-Transport-Security'] = 'max-age=31536000'
     return response

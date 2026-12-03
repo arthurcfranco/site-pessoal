@@ -20,7 +20,7 @@
 </head>
 <body>
 
-{% include'navbar.html' %}
+{% include 'navbar.html' %}
 
 <main>
     {% block body %}
@@ -29,10 +29,20 @@
 
 <footer class="footer-site">
     <div class="container footer-grid">
-        <div><strong>Arthur Franco | Desenvolvimento Web</strong>
-            <p>Campo Grande, MS · Atendimento online</p></div>
-        <div><p>© 2026 Arthur Franco. Todos os direitos reservados.</p><a href="{{ url_for('privacidade') }}">Política
-            de Privacidade</a></div>
+        <div>
+            <strong>Arthur Franco | Desenvolvimento Web</strong>
+            <p>Campo Grande, MS · Atendimento online</p>
+        </div>
+
+        <div>
+            <p>© 2026 Arthur Franco. Todos os direitos reservados.</p>
+
+            <a href="{{ url_for('privacidade') }}">Política de Privacidade</a>
+
+            <button type="button" id="configurar-cookies" class="cookies-link">
+                Preferências de cookies
+            </button>
+        </div>
     </div>
 </footer>
 
@@ -50,7 +60,37 @@
 </a>
 {% endif %}
 
+<!-- Aviso de cookies -->
+<section id="aviso-cookies" class="aviso-cookies"
+         aria-label="Preferências de cookies" hidden>
+
+    <div>
+        <strong>Privacidade e cookies</strong>
+
+        <p>
+            Utilizamos cookies essenciais para o funcionamento do site
+            e, com sua autorização, cookies de análise para entender
+            como nosso site é utilizado.
+            Saiba mais em nossa
+            <a href="{{ url_for('privacidade') }}">Política de Privacidade</a>.
+        </p>
+    </div>
+
+    <div class="cookies-acoes">
+        <button type="button" id="recusar-cookies" class="btn btn-outline-primary">
+            Recusar opcionais
+        </button>
+
+        <button type="button" id="aceitar-cookies" class="btn btn-outline-primary">
+            Aceitar opcionais
+        </button>
+    </div>
+
+</section>
+
 <script defer src="{{ url_for('static', filename='bootstrap/bootstrap.bundle.min.js') }}"></script>
+
+<script defer src="{{ url_for('static', filename='cookies.js') }}"></script>
 
 </body>
 </html>
